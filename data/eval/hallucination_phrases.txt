@@ -1,0 +1,14 @@
+# Seed phrases are screening heuristics, not confirmed detections for any clip.
+# Add phrases only after observing them in this project's ASR output.
+thanks for watching
+please subscribe
+gracias por ver
+suscríbete
+merci d'avoir regardé
+abonnez-vous
+danke fürs zuschauen
+bitte abonnieren
+grazie per aver guardato
+iscriviti al canale
+شكرا على المشاهدة
+لا تنسوا الاشتراك

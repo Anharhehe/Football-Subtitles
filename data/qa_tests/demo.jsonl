@@ -1,0 +1,20 @@
+{"id":"q01","question":"Which stadium is mentioned at the start?","ask_at_s":5,"expect_found":true,"expect_contains":["Anfield"],"synthetic":true}
+{"id":"q02","question":"Who scores the first goal?","ask_at_s":40,"expect_found":false,"expect_contains":[],"synthetic":true}
+{"id":"q03","question":"Who scores for Liverpool?","ask_at_s":50,"expect_found":true,"expect_contains":["Salah"],"synthetic":true}
+{"id":"q04","question":"Has Vinícius scored yet?","ask_at_s":90,"expect_found":false,"expect_contains":[],"synthetic":true}
+{"id":"q05","question":"Who scores for Madrid?","ask_at_s":110,"expect_found":true,"expect_contains":["Vinícius"],"synthetic":true}
+{"id":"q06","question":"Was there a yellow card?","ask_at_s":80,"expect_found":true,"expect_contains":["yellow card"],"synthetic":true}
+{"id":"q07","question":"Was there a red card?","ask_at_s":130,"expect_found":false,"expect_contains":[],"synthetic":true}
+{"id":"q08","question":"What happens after the challenge?","ask_at_s":140,"expect_found":true,"expect_contains":["red card"],"synthetic":true}
+{"id":"q09","question":"Was a penalty awarded?","ask_at_s":170,"expect_found":false,"expect_contains":[],"synthetic":true}
+{"id":"q10","question":"Did the commentary mention a corner kick?","ask_at_s":170,"expect_found":false,"expect_contains":[],"synthetic":true}
+{"id":"q11","question":"Which team is the home team?","ask_at_s":5,"expect_found":true,"expect_contains":["Liverpool"],"synthetic":true}
+{"id":"q12","question":"Which team is the away team?","ask_at_s":5,"expect_found":true,"expect_contains":["Real Madrid"],"synthetic":true}
+{"id":"q13","question":"Who is named as the scorer before the match begins?","ask_at_s":0,"expect_found":false,"expect_contains":[],"synthetic":true}
+{"id":"q14","question":"What does Liverpool do with the ball?","ask_at_s":20,"expect_found":true,"expect_contains":["patiently"],"synthetic":true}
+{"id":"q15","question":"What does the goalkeeper do?","ask_at_s":125,"expect_found":true,"expect_contains":["clears"],"synthetic":true}
+{"id":"q16","question":"Is a substitution mentioned?","ask_at_s":160,"expect_found":true,"expect_contains":["substitution"],"synthetic":true}
+{"id":"q17","question":"Did Lionel Messi score in this transcript?","ask_at_s":170,"expect_found":false,"expect_contains":[],"synthetic":true}
+{"id":"q18","question":"Who scores last in the transcript?","ask_at_s":170,"expect_found":true,"expect_contains":["Vinícius"],"synthetic":true}
+{"id":"q19","question":"Does the transcript mention a bicycle kick?","ask_at_s":170,"expect_found":false,"expect_contains":[],"synthetic":true}
+{"id":"q20","question":"What does the referee signal at the end?","ask_at_s":170,"expect_found":true,"expect_contains":["full time"],"synthetic":true}

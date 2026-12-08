@@ -1,0 +1,8 @@
+{"id":"es-s01","lang":"es","text":"Fue un golazo impresionante.","expect_any":["a stunning goal"],"synthetic":true}
+{"id":"es-s02","lang":"es","text":"El árbitro marca fuera de juego.","expect_any":["offside"],"synthetic":true}
+{"id":"es-s03","lang":"es","text":"Señala penalti para el equipo local.","expect_any":["penalty"],"synthetic":true}
+{"id":"es-s04","lang":"es","text":"Le muestra tarjeta amarilla.","expect_any":["yellow card"],"synthetic":true}
+{"id":"es-s05","lang":"es","text":"Intenta una chilena espectacular.","expect_any":["bicycle kick"],"synthetic":true}
+{"id":"es-s06","lang":"es","text":"El arquero hace una gran atajada.","expect_any":["save"],"synthetic":true}
+{"id":"es-s07","lang":"es","text":"Le hizo un túnel al defensor.","expect_any":["a nutmeg"],"synthetic":true}
+{"id":"es-s08","lang":"es","text":"Consigue un doblete en la final.","expect_any":["a brace"],"synthetic":true}

@@ -1,0 +1,13 @@
+{
+  "match_id": "fc-northport-vs-dynamo-valley",
+  "home_team": "FC Northport",
+  "away_team": "Dynamo Valley",
+  "players": [
+    {"name":"Tomas Brenner","team":"FC Northport","number":9,"position":"FW","aliases":["Tomi"]},
+    {"name":"Ilya Vandrake","team":"FC Northport","number":4,"position":"MF","aliases":["Ilya"]},
+    {"name":"Kofi Mensarah","team":"Dynamo Valley","number":11,"position":"FW","aliases":["Kofi"]}
+  ],
+  "team_aliases": {},
+  "staff": [],
+  "created_at": "2026-01-01T00:00:00+00:00"
+}

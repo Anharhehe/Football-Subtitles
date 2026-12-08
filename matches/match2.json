@@ -1,0 +1,347 @@
+{
+  "match_id": "liverpool-vs-real-madrid",
+  "home_team": "Liverpool",
+  "away_team": "Real Madrid",
+  "players": [
+    {
+      "name": "Alisson Becker",
+      "team": "Liverpool",
+      "number": null,
+      "position": "GK",
+      "aliases": []
+    },
+    {
+      "name": "Trent Alexander-Arnold",
+      "team": "Liverpool",
+      "number": null,
+      "position": "RB",
+      "aliases": []
+    },
+    {
+      "name": "Joe Gomez",
+      "team": "Liverpool",
+      "number": null,
+      "position": "CB",
+      "aliases": []
+    },
+    {
+      "name": "Virgil van Dijk",
+      "team": "Liverpool",
+      "number": null,
+      "position": "CB",
+      "aliases": []
+    },
+    {
+      "name": "Andy Robertson",
+      "team": "Liverpool",
+      "number": null,
+      "position": "LB",
+      "aliases": []
+    },
+    {
+      "name": "Jordan Henderson",
+      "team": "Liverpool",
+      "number": null,
+      "position": "CM",
+      "aliases": []
+    },
+    {
+      "name": "Fabinho",
+      "team": "Liverpool",
+      "number": null,
+      "position": "CM",
+      "aliases": []
+    },
+    {
+      "name": "Stefan Bajčetić",
+      "team": "Liverpool",
+      "number": null,
+      "position": "CM",
+      "aliases": []
+    },
+    {
+      "name": "Mohamed Salah",
+      "team": "Liverpool",
+      "number": null,
+      "position": "RW",
+      "aliases": []
+    },
+    {
+      "name": "Darwin Núñez",
+      "team": "Liverpool",
+      "number": null,
+      "position": "ST",
+      "aliases": []
+    },
+    {
+      "name": "Cody Gakpo",
+      "team": "Liverpool",
+      "number": null,
+      "position": "LW",
+      "aliases": []
+    },
+    {
+      "name": "Adrián",
+      "team": "Liverpool",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Caoimhín Kelleher",
+      "team": "Liverpool",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "James Milner",
+      "team": "Liverpool",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Naby Keïta",
+      "team": "Liverpool",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Roberto Firmino",
+      "team": "Liverpool",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Alex Oxlade-Chamberlain",
+      "team": "Liverpool",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Curtis Jones",
+      "team": "Liverpool",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Harvey Elliott",
+      "team": "Liverpool",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Diogo Jota",
+      "team": "Liverpool",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Kostas Tsimikas",
+      "team": "Liverpool",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Fábio Carvalho",
+      "team": "Liverpool",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Joël Matip",
+      "team": "Liverpool",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Thibaut Courtois",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "GK",
+      "aliases": []
+    },
+    {
+      "name": "Dani Carvajal",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "RB",
+      "aliases": []
+    },
+    {
+      "name": "Éder Militão",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "CB",
+      "aliases": []
+    },
+    {
+      "name": "Antonio Rüdiger",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "CB",
+      "aliases": []
+    },
+    {
+      "name": "David Alaba",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "LB",
+      "aliases": []
+    },
+    {
+      "name": "Federico Valverde",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "CM",
+      "aliases": []
+    },
+    {
+      "name": "Eduardo Camavinga",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "CM",
+      "aliases": []
+    },
+    {
+      "name": "Luka Modrić",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "CM",
+      "aliases": []
+    },
+    {
+      "name": "Rodrygo",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "RW",
+      "aliases": []
+    },
+    {
+      "name": "Karim Benzema",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "ST",
+      "aliases": []
+    },
+    {
+      "name": "Vinícius Júnior",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "LW",
+      "aliases": []
+    },
+    {
+      "name": "Andriy Lunin",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Jesús Vallejo",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Nacho Fernández",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Eden Hazard",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Toni Kroos",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Marco Asensio",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Álvaro Odriozola",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Lucas Vázquez",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Dani Ceballos",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Mario Martín",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Sergio Arribas",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Álvaro Rodríguez",
+      "team": "Real Madrid",
+      "number": null,
+      "position": "",
+      "aliases": []
+    }
+  ],
+  "team_aliases": {
+    "Liverpool": [
+      "The Reds",
+      "LFC",
+      "ليفربول"
+    ],
+    "Real Madrid": [
+      "Real",
+      "Los Blancos",
+      "Madrid",
+      "ريال مدريد"
+    ]
+  },
+  "staff": [
+    "Jürgen Klopp",
+    "Carlo Ancelotti"
+  ],
+  "created_at": "2026-11-29T11:30:00.312841+00:00"
+}

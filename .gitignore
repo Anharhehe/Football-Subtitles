@@ -1,0 +1,41 @@
+.env
+.env.*
+!.env.example
+data/app.db
+data/app.db-shm
+data/app.db-wal
+data/uploads/
+data/clips/
+outputs/
+
+# Python environments and generated caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Downloaded model weights and local model caches
+/models/
+/data/models/
+/model_cache/
+/data/model_cache/
+/hf_cache/
+/transformers_cache/
+/huggingface/
+.cache/
+**/models--*/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# Local match media and reference transcripts
+/real time test/clip.mp4
+/real time test/original language.txt
+/real time test/original translation.txt
+/real time test/evaluation_output/

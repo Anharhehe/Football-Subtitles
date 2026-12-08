@@ -1,0 +1,8 @@
+{"id":"fr-s01","lang":"fr","text":"Quel but magnifique !","expect_any":["goal"],"synthetic":true}
+{"id":"fr-s02","lang":"fr","text":"L'arbitre signale un hors-jeu.","expect_any":["offside"],"synthetic":true}
+{"id":"fr-s03","lang":"fr","text":"Il siffle un coup franc.","expect_any":["free kick"],"synthetic":true}
+{"id":"fr-s04","lang":"fr","text":"Il sort le carton rouge.","expect_any":["red card"],"synthetic":true}
+{"id":"fr-s05","lang":"fr","text":"Il tente une praline de loin.","expect_any":["a thunderous shot"],"synthetic":true}
+{"id":"fr-s06","lang":"fr","text":"Le gardien réalise un arrêt.","expect_any":["save"],"synthetic":true}
+{"id":"fr-s07","lang":"fr","text":"Il marque un doublé ce soir.","expect_any":["a brace"],"synthetic":true}
+{"id":"fr-s08","lang":"fr","text":"Le ballon frappe la transversale.","expect_any":["the crossbar"],"synthetic":true}

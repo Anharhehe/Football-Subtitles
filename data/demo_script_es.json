@@ -1,0 +1,17 @@
+{
+  "lang": "es",
+  "items": [
+    {"start_s": 0, "end_s": 5, "original": "Comienza el partido en Anfield.", "english": "The match is underway at Anfield."},
+    {"start_s": 15, "end_s": 20, "original": "Liverpool mueve el balón con paciencia.", "english": "Liverpool moves the ball patiently."},
+    {"start_s": 30, "end_s": 35, "original": "Salah recibe por la derecha y encara.", "english": "Salah receives on the right and drives forward."},
+    {"start_s": 45, "end_s": 50, "original": "¡Gol de Mohamed Salah!", "english": "Mohamed Salah scores!"},
+    {"start_s": 60, "end_s": 65, "original": "El Real Madrid intenta responder.", "english": "Real Madrid try to respond."},
+    {"start_s": 75, "end_s": 80, "original": "El árbitro muestra tarjeta amarilla.", "english": "The referee shows a yellow card."},
+    {"start_s": 90, "end_s": 95, "original": "Vinícius acelera por la banda izquierda.", "english": "Vinícius bursts down the left wing."},
+    {"start_s": 105, "end_s": 110, "original": "¡Vinícius marca para el Madrid!", "english": "Vinícius scores for Madrid!"},
+    {"start_s": 120, "end_s": 125, "original": "El portero despeja el centro.", "english": "The goalkeeper clears the cross."},
+    {"start_s": 135, "end_s": 140, "original": "Tarjeta roja tras la entrada.", "english": "A red card follows the challenge."},
+    {"start_s": 150, "end_s": 155, "original": "Cambio: entra un delantero fresco.", "english": "A substitution brings on a fresh forward."},
+    {"start_s": 165, "end_s": 170, "original": "El árbitro señala el final del encuentro.", "english": "The referee blows for full time."}
+  ]
+}

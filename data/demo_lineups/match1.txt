@@ -1,0 +1,56 @@
+Home: England
+Coach: Thomas Tuchel
+Jordan Pickford (GK)
+Reece James (RB)
+John Stones (CB)
+Marc Guéhi (CB)
+Djed Spence (LB)
+Declan Rice (CM)
+Elliot Anderson (CM)
+Morgan Rogers (RW)
+Jude Bellingham (CAM)
+Anthony Gordon (LW)
+Harry Kane (ST)
+Ezri Konsa
+Nico O'Reilly
+Bukayo Saka
+Marcus Rashford
+Trevoh Chalobah
+Dean Henderson
+Jordan Henderson
+Dan Burn
+Kobbie Mainoo
+Ollie Watkins
+Noni Madueke
+Eberechi Eze
+Ivan Toney
+James Trafford
+
+Away: Argentina
+Coach: Lionel Scaloni
+Emiliano Martínez (GK)
+Nahuel Molina (RB)
+Cristian Romero (CB)
+Lisandro Martínez (CB)
+Nicolás Tagliafico (LB)
+Leandro Paredes (CM)
+Enzo Fernández (CM)
+Alexis Mac Allister (CM)
+Giuliano Simeone (RW)
+Julián Álvarez (ST)
+Lionel Messi (LW) | Leo
+Juan Musso
+Marcos Senesi
+Gonzalo Montiel
+Rodrigo De Paul
+Valentín Barco
+Giovani Lo Celso
+Gerónimo Rulli
+Exequiel Palacios
+Nicolás González
+Thiago Almada
+Nicolás Paz
+Nicolás Otamendi
+José Manuel López
+Lautaro Martínez | Lautaro
+Facundo Medina

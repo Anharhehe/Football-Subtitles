@@ -1,0 +1,21 @@
+{
+  "match_id": "real-madrid-vs-barcelona",
+  "home_team": "Real Madrid",
+  "away_team": "Barcelona",
+  "players": [],
+  "team_aliases": {
+    "Real Madrid": [
+      "Real",
+      "Los Blancos",
+      "Madrid",
+      "ريال مدريد"
+    ],
+    "Barcelona": [
+      "Barça",
+      "FC Barcelona",
+      "برشلونة"
+    ]
+  },
+  "staff": [],
+  "created_at": "2026-11-29T09:45:29.167209+00:00"
+}

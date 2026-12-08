@@ -1,0 +1,2 @@
+{"id": "m2-001", "lang": "es", "raw": "Alexander Arnal para Fabinho se escapa la pelota y va Maudrid, va! Señora si señores va Maudrid", "expected_names": ["Alexander-Arnold", "Madrid"]}
+{"id": "m2-002", "lang": "es", "raw": "y va habilita a Vinicius, va Vinicius vino para Venzema", "expected_names": ["Vinícius", "Benzema"]}

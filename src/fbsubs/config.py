@@ -1,0 +1,37 @@
+SUPPORTED_LANGS = ["ar", "es", "fr", "de", "it"]
+SAMPLE_RATE = 16000
+DEFAULT_WHISPER_MODEL = "small"
+DEFAULT_CHUNK_SECONDS = 5.0
+MIN_LAST_CHUNK_SECONDS = 0.5
+DEFAULT_BEAM_SIZE_ASR = 1
+DEFAULT_BEAM_SIZE_MT = 2
+MT_MAX_LENGTH = 256
+CONTEXT_CHARS = 0
+FUZZY_CUTOFF_SHORT = 88
+FUZZY_CUTOFF_LONG = 82
+FUZZY_STRONG = 92
+MIN_KEY_LEN_FUZZY = 4
+AMBIGUITY_MARGIN = 2
+PROMPT_MAX_CHARS = 400
+PLACEHOLDER_FORMAT = "ZZ{n}ZZ"
+MATCH_DIR = "matches"
+CUE_MAX_CHARS_PER_LINE = 42
+CUE_MAX_LINES = 2
+READING_CPS = 17
+MIN_DISPLAY_S = 1.5
+MAX_DISPLAY_S = 6.0
+BACKLOG_SPEEDUP_AT = 3
+RAG_MAX_CHUNKS = 12
+RAG_MAX_FACTS = 6
+RAG_BM25_MAX = -1.0
+LLM_TIMEOUT_S = 20
+DB_PATH = "data/app.db"
+UPLOAD_DIR = "data/uploads"
+
+MARIAN_MODELS = {
+    "ar": "Helsinki-NLP/opus-mt-ar-en",
+    "es": "Helsinki-NLP/opus-mt-es-en",
+    "fr": "Helsinki-NLP/opus-mt-fr-en",
+    "de": "Helsinki-NLP/opus-mt-de-en",
+    "it": "Helsinki-NLP/opus-mt-it-en",
+}

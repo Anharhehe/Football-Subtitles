@@ -1,0 +1,50 @@
+{
+  "match_id": "juventus-vs-real-madrid",
+  "home_team": "juventus",
+  "away_team": "real madrid",
+  "players": [
+    {
+      "name": "dybala",
+      "team": "juventus",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "asd",
+      "team": "juventus",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "af",
+      "team": "juventus",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "asfasfasf",
+      "team": "juventus",
+      "number": null,
+      "position": "",
+      "aliases": []
+    }
+  ],
+  "team_aliases": {
+    "juventus": [
+      "Juve",
+      "La Vecchia Signora",
+      "يوفنتوس"
+    ],
+    "real madrid": [
+      "Real",
+      "Los Blancos",
+      "Madrid",
+      "ريال مدريد"
+    ]
+  },
+  "staff": [],
+  "created_at": "2026-11-29T09:42:48.582371+00:00"
+}

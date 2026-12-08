@@ -1,0 +1,8 @@
+{"id":"de-s01","lang":"de","text":"Was für ein Traumtor!","expect_any":["a superb goal"],"synthetic":true}
+{"id":"de-s02","lang":"de","text":"Der Schiedsrichter entscheidet auf Abseits.","expect_any":["offside"],"synthetic":true}
+{"id":"de-s03","lang":"de","text":"Er zeigt die Rote Karte.","expect_any":["red card"],"synthetic":true}
+{"id":"de-s04","lang":"de","text":"Es gibt einen Elfmeter.","expect_any":["penalty"],"synthetic":true}
+{"id":"de-s05","lang":"de","text":"Der Eckball kommt in den Strafraum.","expect_any":["corner kick"],"synthetic":true}
+{"id":"de-s06","lang":"de","text":"Der Torwart hält den Schuss.","expect_any":["goalkeeper"],"synthetic":true}
+{"id":"de-s07","lang":"de","text":"Der Stürmer erzielt einen Doppelpack.","expect_any":["a brace"],"synthetic":true}
+{"id":"de-s08","lang":"de","text":"Der Verteidiger klärt den Ball.","expect_any":["defender"],"synthetic":true}

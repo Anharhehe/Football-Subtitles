@@ -1,0 +1,8 @@
+{"id":"ar-s01","lang":"ar","text":"هدف رائع في الدقيقة الأخيرة.","expect_any":["goal"],"synthetic":true}
+{"id":"ar-s02","lang":"ar","text":"الحكم يعلن عن تسلل.","expect_any":["offside"],"synthetic":true}
+{"id":"ar-s03","lang":"ar","text":"احتسب الحكم ضربة جزاء.","expect_any":["penalty"],"synthetic":true}
+{"id":"ar-s04","lang":"ar","text":"أشهر البطاقة الحمراء.","expect_any":["red card"],"synthetic":true}
+{"id":"ar-s05","lang":"ar","text":"نفذ اللاعب ضربة حرة.","expect_any":["free kick"],"synthetic":true}
+{"id":"ar-s06","lang":"ar","text":"تصدى حارس المرمى للكرة.","expect_any":["goalkeeper"],"synthetic":true}
+{"id":"ar-s07","lang":"ar","text":"سدد اللاعب كرة قوية.","expect_any":["a shot"],"synthetic":true}
+{"id":"ar-s08","lang":"ar","text":"أحرز الفريق هدفا عكسيا.","expect_any":["own goal"],"synthetic":true}

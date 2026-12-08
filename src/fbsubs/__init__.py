@@ -1,0 +1,1 @@
+"""Football subtitles core pipeline."""

@@ -1,0 +1,41 @@
+{
+  "match_id": "ريال-مدريد-vs-barcelona",
+  "home_team": "ريال مدريد",
+  "away_team": "Barcelona",
+  "players": [
+    {
+      "name": "فينيسيوس جونيور",
+      "team": "ريال مدريد",
+      "number": 7,
+      "position": "FW",
+      "aliases": [
+        "فينيسيوس"
+      ]
+    },
+    {
+      "name": "Robert Lewandowski",
+      "team": "Barcelona",
+      "number": 9,
+      "position": "FW",
+      "aliases": [
+        "ليفاندوفسكي",
+        "Lewy"
+      ]
+    }
+  ],
+  "team_aliases": {
+    "ريال مدريد": [
+      "Real",
+      "Los Blancos",
+      "Madrid",
+      "ريال مدريد"
+    ],
+    "Barcelona": [
+      "Barça",
+      "FC Barcelona",
+      "برشلونة"
+    ]
+  },
+  "staff": [],
+  "created_at": "2026-11-29T09:45:09.087246+00:00"
+}

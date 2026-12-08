@@ -1,0 +1,383 @@
+{
+  "match_id": "england-vs-argentina",
+  "home_team": "England",
+  "away_team": "Argentina",
+  "players": [
+    {
+      "name": "Jordan Pickford",
+      "team": "England",
+      "number": null,
+      "position": "GK",
+      "aliases": []
+    },
+    {
+      "name": "Reece James",
+      "team": "England",
+      "number": null,
+      "position": "RB",
+      "aliases": []
+    },
+    {
+      "name": "John Stones",
+      "team": "England",
+      "number": null,
+      "position": "CB",
+      "aliases": []
+    },
+    {
+      "name": "Marc Guéhi",
+      "team": "England",
+      "number": null,
+      "position": "CB",
+      "aliases": []
+    },
+    {
+      "name": "Djed Spence",
+      "team": "England",
+      "number": null,
+      "position": "LB",
+      "aliases": []
+    },
+    {
+      "name": "Declan Rice",
+      "team": "England",
+      "number": null,
+      "position": "CM",
+      "aliases": []
+    },
+    {
+      "name": "Elliot Anderson",
+      "team": "England",
+      "number": null,
+      "position": "CM",
+      "aliases": []
+    },
+    {
+      "name": "Morgan Rogers",
+      "team": "England",
+      "number": null,
+      "position": "RW",
+      "aliases": []
+    },
+    {
+      "name": "Jude Bellingham",
+      "team": "England",
+      "number": null,
+      "position": "CAM",
+      "aliases": []
+    },
+    {
+      "name": "Anthony Gordon",
+      "team": "England",
+      "number": null,
+      "position": "LW",
+      "aliases": []
+    },
+    {
+      "name": "Harry Kane",
+      "team": "England",
+      "number": null,
+      "position": "ST",
+      "aliases": []
+    },
+    {
+      "name": "Ezri Konsa",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Nico O'Reilly",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Bukayo Saka",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Marcus Rashford",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Trevoh Chalobah",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Dean Henderson",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Jordan Henderson",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Dan Burn",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Kobbie Mainoo",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Ollie Watkins",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Noni Madueke",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Eberechi Eze",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Ivan Toney",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "James Trafford",
+      "team": "England",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Emiliano Martínez",
+      "team": "Argentina",
+      "number": null,
+      "position": "GK",
+      "aliases": []
+    },
+    {
+      "name": "Nahuel Molina",
+      "team": "Argentina",
+      "number": null,
+      "position": "RB",
+      "aliases": []
+    },
+    {
+      "name": "Cristian Romero",
+      "team": "Argentina",
+      "number": null,
+      "position": "CB",
+      "aliases": []
+    },
+    {
+      "name": "Lisandro Martínez",
+      "team": "Argentina",
+      "number": null,
+      "position": "CB",
+      "aliases": []
+    },
+    {
+      "name": "Nicolás Tagliafico",
+      "team": "Argentina",
+      "number": null,
+      "position": "LB",
+      "aliases": []
+    },
+    {
+      "name": "Leandro Paredes",
+      "team": "Argentina",
+      "number": null,
+      "position": "CM",
+      "aliases": []
+    },
+    {
+      "name": "Enzo Fernández",
+      "team": "Argentina",
+      "number": null,
+      "position": "CM",
+      "aliases": []
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "team": "Argentina",
+      "number": null,
+      "position": "CM",
+      "aliases": []
+    },
+    {
+      "name": "Giuliano Simeone",
+      "team": "Argentina",
+      "number": null,
+      "position": "RW",
+      "aliases": []
+    },
+    {
+      "name": "Julián Álvarez",
+      "team": "Argentina",
+      "number": null,
+      "position": "ST",
+      "aliases": []
+    },
+    {
+      "name": "Lionel Messi",
+      "team": "Argentina",
+      "number": null,
+      "position": "LW",
+      "aliases": [
+        "Leo"
+      ]
+    },
+    {
+      "name": "Juan Musso",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Marcos Senesi",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Gonzalo Montiel",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Rodrigo De Paul",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Valentín Barco",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Giovani Lo Celso",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Gerónimo Rulli",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Exequiel Palacios",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Nicolás González",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Thiago Almada",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Nicolás Paz",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Nicolás Otamendi",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "José Manuel López",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    },
+    {
+      "name": "Lautaro Martínez",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": [
+        "Lautaro"
+      ]
+    },
+    {
+      "name": "Facundo Medina",
+      "team": "Argentina",
+      "number": null,
+      "position": "",
+      "aliases": []
+    }
+  ],
+  "team_aliases": {
+    "England": [
+      "The Three Lions",
+      "إنجلترا"
+    ],
+    "Argentina": [
+      "La Albiceleste",
+      "الأرجنتين"
+    ]
+  },
+  "staff": [
+    "Thomas Tuchel",
+    "Lionel Scaloni"
+  ],
+  "created_at": "2026-11-29T11:17:33.823351+00:00"
+}

@@ -1,0 +1,3 @@
+{"id": "t-001", "lang": "es", "raw": "tomas brener controla y pasa a kofi mensara", "expected_names": ["Tomas Brenner", "Kofi Mensarah"]}
+{"id": "t-002", "lang": "es", "raw": "ilia vandrake remata fuera", "expected_names": ["Ilya Vandrake"]}
+{"id": "t-003", "lang": "es", "raw": "gol de tomas brenner", "expected_names": ["Tomas Brenner"]}

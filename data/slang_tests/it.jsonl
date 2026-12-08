@@ -1,0 +1,8 @@
+{"id":"it-s01","lang":"it","text":"Che rete incredibile!","expect_any":["goal"],"synthetic":true}
+{"id":"it-s02","lang":"it","text":"L'arbitro fischia il fuorigioco.","expect_any":["offside"],"synthetic":true}
+{"id":"it-s03","lang":"it","text":"Concede un calcio di rigore.","expect_any":["penalty"],"synthetic":true}
+{"id":"it-s04","lang":"it","text":"Mostra il cartellino rosso.","expect_any":["red card"],"synthetic":true}
+{"id":"it-s05","lang":"it","text":"Il portiere fa una grande parata.","expect_any":["a save"],"synthetic":true}
+{"id":"it-s06","lang":"it","text":"Segna una doppietta stasera.","expect_any":["a brace"],"synthetic":true}
+{"id":"it-s07","lang":"it","text":"Il pallonetto supera il portiere.","expect_any":["a chip"],"synthetic":true}
+{"id":"it-s08","lang":"it","text":"L'attaccante guida il contropiede.","expect_any":["striker"],"synthetic":true}
