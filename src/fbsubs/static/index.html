@@ -3,125 +3,109 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101820">
+  <meta name="theme-color" content="#0e1419">
   <title>Football Subtitles</title>
-  <link rel="stylesheet" href="/style.css?v=2">
-  <script src="/app.js?v=2" defer></script>
+  <link rel="stylesheet" href="/style.css?v=4">
+  <script src="/app.js?v=4" defer></script>
 </head>
-<body>
+<body data-caption-size="m">
+  <a class="skip-link" href="#watch-heading">Skip to subtitles</a>
+
   <header class="topbar">
     <a class="brand" href="/" aria-label="Football Subtitles home">
       <span class="brand-mark" aria-hidden="true">FS</span>
       <span>Football <strong>Subtitles</strong></span>
     </a>
-    <div class="topbar-status">
-      <span class="live-dot" aria-hidden="true"></span>
-      Local match desk
+    <div class="topbar-pills">
+      <span id="hw-pill" class="pill" title="Hardware the models will run on">Checking hardware…</span>
+      <span id="conn-pill" class="pill" role="status" aria-live="polite">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="conn-label">Connecting…</span>
+      </span>
     </div>
   </header>
 
   <main class="page">
-    <section class="intro">
-      <div>
-        <p class="eyebrow">LOCAL MATCH DESK</p>
-        <h1>Follow every moment.</h1>
-        <p class="intro-copy">Live English subtitles, a timestamped transcript, and answers grounded in the match commentary.</p>
-      </div>
+    <div class="notices">
       <div id="server-error" class="notice notice-error" role="status" aria-live="polite" hidden></div>
-      <div id="reconnect-note" class="notice notice-warn" role="status" aria-live="polite" hidden>Connection lost. Reconnecting...</div>
-    </section>
-
-    <div id="demo-mode-note" class="notice notice-warn" role="status" aria-live="polite" hidden>
-      <strong>DEMO MODE:</strong> Subtitles come from a fixed sample script; the microphone and uploaded recordings are not transcribed. Restart without <code>--demo</code> for real audio.
+      <div id="reconnect-note" class="notice notice-warn" role="status" aria-live="polite" hidden>Connection lost. Reconnecting…</div>
+      <div id="demo-mode-note" class="notice notice-warn" role="status" aria-live="polite" hidden>
+        <strong>Demo mode.</strong> Subtitles come from a fixed sample script; audio is not transcribed. Restart without <code>--demo</code> for real audio.
+      </div>
     </div>
 
     <div class="workspace-grid">
       <div class="main-column">
-        <section class="panel setup-panel" aria-labelledby="setup-heading">
-          <div class="section-heading">
-            <div class="step-number">01</div>
-            <div>
-              <h2 id="setup-heading">Match setup</h2>
-              <p>Enter a lineup, preview it, then save the match before starting.</p>
+
+        <!-- Watch -->
+        <section class="card watch-panel" aria-labelledby="watch-heading">
+          <div class="card-header">
+            <h2 id="watch-heading">Subtitles</h2>
+            <div class="heading-actions">
+              <button id="popout-captions" class="button button-ghost button-small" type="button" title="Open an always-on-top caption window to place over YouTube or any player">Pop-out captions</button>
+              <button id="fullscreen-stage" class="button button-ghost button-small" type="button" title="Player and captions full screen">Fullscreen</button>
             </div>
           </div>
 
-          <div class="team-grid">
-            <label class="field">
-              <span>Home team</span>
-              <input id="home-team" list="builtin-teams" autocomplete="off" placeholder="Search or enter a team">
-            </label>
-            <label class="field">
-              <span>Away team</span>
-              <input id="away-team" list="builtin-teams" autocomplete="off" placeholder="Search or enter a team">
-            </label>
-            <datalist id="builtin-teams"></datalist>
+          <div id="stage" class="stage">
+            <div id="media-player" class="media-player" aria-label="Recorded match player"></div>
+            <div id="stage-empty" class="stage-empty">
+              <strong>English subtitles appear here</strong>
+              <span id="stage-empty-hint">Choose a source below, then press Start.</span>
+            </div>
+            <div id="subtitle-box" class="subtitle-box is-hidden" aria-live="polite" aria-atomic="true">
+              <div id="subtitle-lines" class="subtitle-lines"></div>
+            </div>
           </div>
+          <p id="original-text" class="original-text" hidden></p>
 
-          <div class="tablist" role="tablist" aria-label="Lineup input method">
-            <button class="tab is-active" id="tab-type" type="button" role="tab" aria-selected="true" aria-controls="panel-type" data-tab="type">Type</button>
-            <button class="tab" id="tab-paste" type="button" role="tab" aria-selected="false" aria-controls="panel-paste" data-tab="paste">Paste</button>
-            <button class="tab" id="tab-upload" type="button" role="tab" aria-selected="false" aria-controls="panel-upload" data-tab="upload">Upload</button>
+          <div class="watch-controls">
+            <div class="session-buttons">
+              <button id="start-session" class="button button-primary button-large" type="button">Start</button>
+              <button id="stop-session" class="button button-quiet-danger" type="button">End</button>
+            </div>
+            <div class="status-strip" aria-live="polite">
+              <span class="stat stat-state">State <strong id="session-state">Idle</strong></span>
+              <span class="stat">Time <strong id="elapsed-time">00:00</strong></span>
+              <span class="stat" title="Time from hearing the audio to showing the subtitle">Delay <strong id="last-delay">--</strong></span>
+              <span class="stat" title="Audio chunks processed / skipped as silence or noise">Chunks <strong id="chunk-count">0 / 0</strong></span>
+              <span class="stat" title="Subtitles waiting to be shown">Queue <strong id="backlog-count">0</strong></span>
+            </div>
+            <div class="view-controls">
+              <label class="toggle-row">
+                <input id="show-original" type="checkbox">
+                <span>Original</span>
+              </label>
+              <label class="inline-select">
+                <span class="visually-hidden">Text size</span>
+                <select id="caption-size" title="Subtitle text size">
+                  <option value="s">Small text</option>
+                  <option value="m" selected>Medium text</option>
+                  <option value="l">Large text</option>
+                  <option value="xl">Extra large text</option>
+                </select>
+              </label>
+            </div>
           </div>
-
-          <div id="panel-type" class="tab-panel" role="tabpanel" aria-labelledby="tab-type">
-            <label class="field">
-              <span>Lineup in TXT format</span>
-              <textarea id="typed-lineup" rows="7" spellcheck="false" placeholder="Home: Liverpool&#10;11 Mohamed Salah (FW)&#10;Away: Real Madrid&#10;9 Karim Benzema (FW)"></textarea>
-            </label>
-            <p class="help-text">Use Home: and Away: headers, then one player per line. The team fields above can override the names in the lineup.</p>
-          </div>
-
-          <div id="panel-paste" class="tab-panel" role="tabpanel" aria-labelledby="tab-paste" hidden>
-            <label class="field">
-              <span>Paste a lineup</span>
-              <textarea id="pasted-lineup" rows="8" spellcheck="false" placeholder="Home: Liverpool&#10;11 Mohamed Salah (FW)&#10;Away: Real Madrid&#10;9 Karim Benzema (FW)"></textarea>
-            </label>
-          </div>
-
-          <div id="panel-upload" class="tab-panel" role="tabpanel" aria-labelledby="tab-upload" hidden>
-            <label class="field">
-              <span>Lineup file</span>
-              <input id="lineup-file" type="file" accept=".csv,.txt,.json,text/plain,text/csv,application/json">
-            </label>
-            <p class="help-text">Accepted formats: CSV, TXT, or JSON.</p>
-          </div>
-
-          <details class="format-help">
-            <summary>Lineup format help</summary>
-            <p>Put the Home: section first, then Away:. A player line can include a number, position, and aliases.</p>
-            <pre>Home: Liverpool
-11 Mohamed Salah (FW) | Mo
-Away: Real Madrid
-9 Karim Benzema (FW) | Benz</pre>
-          </details>
-
-          <div class="button-row">
-            <button id="preview-match" class="button button-secondary" type="button">Preview</button>
-            <button id="save-match" class="button button-primary" type="button">Save match</button>
-          </div>
-          <p id="match-feedback" class="help-text form-feedback" role="status" aria-live="polite">Enter a lineup, select Preview, review it, then select Save match.</p>
-          <div id="match-preview" class="preview-box" aria-live="polite" hidden></div>
+          <p id="start-guidance" class="message start-guidance" role="status" aria-live="polite">Choose a source below to begin.</p>
+          <p id="watch-message" class="message watch-message" role="status" aria-live="polite"></p>
         </section>
 
-        <section class="panel source-panel" aria-labelledby="source-heading">
-          <div class="section-heading">
-            <div class="step-number">02</div>
-            <div>
-              <h2 id="source-heading">Source and language</h2>
-              <p>Choose recorded commentary or an input device.</p>
-            </div>
+        <!-- Source -->
+        <section class="card source-panel" aria-labelledby="source-heading">
+          <div class="card-header">
+            <h2 id="source-heading">Source</h2>
           </div>
 
-          <fieldset class="source-choice">
-            <legend>Audio source</legend>
-            <label class="radio-card">
+          <fieldset class="segmented">
+            <legend class="visually-hidden">Audio source</legend>
+            <label class="segment">
               <input type="radio" name="source-type" value="file" checked>
-              <span><strong>Recorded file</strong><small>Audio or video from this device</small></span>
+              <span>Recorded file</span>
             </label>
-            <label class="radio-card">
+            <label class="segment">
               <input type="radio" name="source-type" value="live">
-              <span><strong>Live audio</strong><small>Capture from a microphone or loopback input</small></span>
+              <span>Live audio</span>
             </label>
           </fieldset>
 
@@ -130,41 +114,52 @@ Away: Real Madrid
               <span>Audio or video file</span>
               <input id="media-file" type="file" accept="audio/*,video/*,.m4a,.mkv,.webm">
             </label>
-            <p id="media-file-name" class="help-text">Choose a file to show its player here. It uploads when you start transcription.</p>
-          </div>
-          <div id="live-source-fields" hidden>
-            <label class="field">
-              <span>Input device</span>
-              <select id="device-select">
-                <option value="">Loading devices...</option>
-              </select>
-            </label>
-            <p class="help-text">YouTube or other PC playback is not routed into a physical microphone automatically. Choose Stereo Mix/loopback to capture computer audio; use a microphone for sound it can hear in the room.</p>
+            <p id="media-file-name" class="hint">Plays above; uploads to this local server when you start.</p>
           </div>
 
-          <label class="field language-field">
-            <span>Commentary language</span>
-            <select id="language-select">
-              <option value="ar">Arabic (ar)</option>
-              <option value="es" selected>Spanish (es)</option>
-              <option value="fr">French (fr)</option>
-              <option value="de">German (de)</option>
-              <option value="it">Italian (it)</option>
-            </select>
-          </label>
-          <p id="source-feedback" class="help-text form-feedback" role="status" aria-live="polite">Choose a recorded file or select Live audio and an input device.</p>
+          <div id="live-source-fields" hidden>
+            <div class="field-with-action">
+              <label class="field">
+                <span>Input device</span>
+                <select id="device-select">
+                  <option value="">Loading devices…</option>
+                </select>
+              </label>
+              <button id="refresh-devices" class="button button-ghost" type="button" title="Look for input devices again">Refresh</button>
+            </div>
+            <details class="tip">
+              <summary>Subtitling YouTube or another website?</summary>
+              <p>Choose <strong>Stereo Mix</strong> (or a loopback / virtual-cable input): it hears what your speakers play, a microphone does not. Keep the video's volume up and the tab unmuted, then use <strong>Pop-out captions</strong> to float subtitles over the video.</p>
+            </details>
+          </div>
+
+          <div class="two-col">
+            <label class="field">
+              <span>Commentary language</span>
+              <select id="language-select">
+                <option value="ar">Arabic</option>
+                <option value="es" selected>Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="it">Italian</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Speed / quality</span>
+              <select id="quality-profile">
+                <option value="gpu">Best · large-v3 on GPU</option>
+                <option value="cpu-balanced">Balanced · small on CPU</option>
+                <option value="cpu-fast">Fastest · base on CPU</option>
+                <option value="custom">Custom</option>
+              </select>
+            </label>
+          </div>
+          <p id="profile-hint" class="hint"></p>
+          <p id="source-feedback" class="hint form-feedback" role="status" aria-live="polite"></p>
 
           <details class="advanced-options">
             <summary>Advanced options</summary>
             <div class="advanced-grid">
-              <label class="check-row">
-                <input id="no-vad" type="checkbox" checked>
-                <span><strong>Disable VAD</strong><small>Try this for noisy crowd audio.</small></span>
-              </label>
-              <label class="field">
-                <span>Chunk length (seconds)</span>
-                <input id="chunk-seconds" type="number" min="1" max="30" step="0.5" value="5">
-              </label>
               <label class="field">
                 <span>Whisper model</span>
                 <select id="model-size">
@@ -174,6 +169,10 @@ Away: Real Madrid
                   <option value="medium">medium</option>
                   <option value="large-v3" selected>large-v3</option>
                 </select>
+              </label>
+              <label class="field">
+                <span>Chunk length (seconds)</span>
+                <input id="chunk-seconds" type="number" min="1" max="30" step="0.5" value="5">
               </label>
               <label class="field">
                 <span>ASR device</span>
@@ -201,123 +200,151 @@ Away: Real Madrid
                   <option value="float32">float32</option>
                 </select>
               </label>
-              <p class="help-text">Default GPU profile: large-v3 Whisper on CUDA with float16, Marian translation on CUDA, and VAD disabled. Use your saved match lineup for name correction.</p>
-              <label class="check-row">
-                <input id="use-prompt" type="checkbox">
-                <span><strong>Use lineup prompt</strong><small>Off by default.</small></span>
-              </label>
-              <label class="check-row">
-                <input id="correct-names" type="checkbox" checked>
-                <span><strong>Name correction</strong><small>Correct recognized names using this lineup.</small></span>
-              </label>
+              <div class="check-stack">
+                <label class="check-row">
+                  <input id="no-vad" type="checkbox" checked>
+                  <span>Disable VAD <small>helps with noisy crowd audio</small></span>
+                </label>
+                <label class="check-row">
+                  <input id="correct-names" type="checkbox" checked>
+                  <span>Name correction <small>uses the lineup</small></span>
+                </label>
+                <label class="check-row">
+                  <input id="use-prompt" type="checkbox">
+                  <span>Lineup prompt <small>off by default</small></span>
+                </label>
+              </div>
             </div>
           </details>
         </section>
 
-        <section class="panel watch-panel" aria-labelledby="watch-heading">
-          <div class="section-heading">
-            <div class="step-number">03</div>
+        <!-- Lineup (optional) -->
+        <details id="setup-details" class="card setup-panel collapsible-panel">
+          <summary class="collapsible-summary">
             <div>
-              <h2 id="watch-heading">Watch</h2>
-              <p>Start begins transcription; Stop ends the session. Playback and captions appear here.</p>
+              <h2 id="setup-heading">Match lineup <span class="badge">Optional</span></h2>
+              <p id="setup-summary" class="hint">Add players so names like “Vinícius” and “Modrić” are spelled correctly.</p>
             </div>
-          </div>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
 
-          <div id="media-player" class="media-player" aria-label="Recorded match player"></div>
-          <div id="subtitle-box" class="subtitle-box is-hidden" aria-live="polite" aria-atomic="true">
-            <div id="subtitle-lines" class="subtitle-lines"></div>
-          </div>
-          <div class="watch-controls">
-            <label class="toggle-row">
-              <input id="show-original" type="checkbox">
-              <span>Show original language</span>
-            </label>
-            <div class="session-buttons">
-              <button id="start-session" class="button button-primary" type="button">Start subtitles</button>
-              <button id="stop-session" class="button button-danger" type="button">End session</button>
+          <div class="collapsible-body">
+            <div class="team-grid">
+              <label class="field">
+                <span>Home team</span>
+                <input id="home-team" list="builtin-teams" autocomplete="off" placeholder="Search or type a team">
+              </label>
+              <label class="field">
+                <span>Away team</span>
+                <input id="away-team" list="builtin-teams" autocomplete="off" placeholder="Search or type a team">
+              </label>
+              <datalist id="builtin-teams"></datalist>
             </div>
-            <p id="start-guidance" class="help-text form-feedback" role="status" aria-live="polite">Save a match in step 1 before starting.</p>
+
+            <div class="tablist" role="tablist" aria-label="Lineup input method">
+              <button class="tab is-active" id="tab-type" type="button" role="tab" aria-selected="true" aria-controls="panel-type" data-tab="type">Type</button>
+              <button class="tab" id="tab-paste" type="button" role="tab" aria-selected="false" aria-controls="panel-paste" data-tab="paste">Paste</button>
+              <button class="tab" id="tab-upload" type="button" role="tab" aria-selected="false" aria-controls="panel-upload" data-tab="upload">Upload</button>
+            </div>
+
+            <div id="panel-type" class="tab-panel" role="tabpanel" aria-labelledby="tab-type">
+              <label class="field">
+                <span class="visually-hidden">Lineup</span>
+                <textarea id="typed-lineup" rows="6" spellcheck="false" placeholder="Home: Liverpool&#10;11 Mohamed Salah (FW)&#10;Away: Real Madrid&#10;9 Karim Benzema (FW)"></textarea>
+              </label>
+            </div>
+
+            <div id="panel-paste" class="tab-panel" role="tabpanel" aria-labelledby="tab-paste" hidden>
+              <label class="field">
+                <span class="visually-hidden">Pasted lineup</span>
+                <textarea id="pasted-lineup" rows="6" spellcheck="false" placeholder="Paste a lineup here"></textarea>
+              </label>
+            </div>
+
+            <div id="panel-upload" class="tab-panel" role="tabpanel" aria-labelledby="tab-upload" hidden>
+              <label class="field">
+                <span>Lineup file (CSV, TXT or JSON)</span>
+                <input id="lineup-file" type="file" accept=".csv,.txt,.json,text/plain,text/csv,application/json">
+              </label>
+            </div>
+
+            <details class="format-help">
+              <summary>Format help</summary>
+              <p>Home: section first, then Away:. One player per line, with optional number, position and aliases.</p>
+              <pre>Home: Liverpool
+11 Mohamed Salah (FW) | Mo
+Away: Real Madrid
+9 Karim Benzema (FW) | Benz</pre>
+            </details>
+
+            <div class="button-row">
+              <button id="preview-match" class="button button-ghost" type="button">Preview</button>
+              <button id="save-match" class="button button-primary" type="button">Save lineup</button>
+            </div>
+            <p id="match-feedback" class="hint form-feedback" role="status" aria-live="polite">Not required: if you start without saving, the lineup you typed is saved for you.</p>
+            <div id="match-preview" class="preview-box" aria-live="polite" hidden></div>
           </div>
-          <p id="original-text" class="original-text" hidden></p>
-          <div class="status-strip" aria-live="polite">
-            <span>State <strong id="session-state">Idle</strong></span>
-            <span>Elapsed <strong id="elapsed-time">00:00</strong></span>
-            <span>Chunks (processed / skipped) <strong id="chunk-count">0 / 0</strong></span>
-            <span>Last delay <strong id="last-delay">--</strong></span>
-            <span>Backlog <strong id="backlog-count">0</strong></span>
-          </div>
-          <p id="watch-message" class="help-text" role="status" aria-live="polite"></p>
-        </section>
+        </details>
       </div>
 
       <aside class="side-column">
-        <section class="panel transcript-panel" aria-labelledby="transcript-heading">
-          <div class="section-heading compact-heading">
-            <div class="step-number">04</div>
+        <!-- Transcript -->
+        <section class="card transcript-panel" aria-labelledby="transcript-heading">
+          <div class="card-header">
             <div>
               <h2 id="transcript-heading">Transcript</h2>
-              <p id="transcript-caption">Newest lines appear here.</p>
+              <p id="transcript-caption" class="hint">Click a line to replay that moment.</p>
+            </div>
+            <div class="export-row" aria-label="Download transcript">
+              <a id="export-srt" class="button button-ghost button-small is-disabled" href="#" aria-disabled="false" title="Download subtitles (SRT)">SRT</a>
+              <a id="export-txt" class="button button-ghost button-small is-disabled" href="#" aria-disabled="false" title="Download text">TXT</a>
+              <a id="export-json" class="button button-ghost button-small is-disabled" href="#" aria-disabled="false" title="Download JSON">JSON</a>
             </div>
           </div>
+          <label class="field search-field">
+            <span class="visually-hidden">Search transcript</span>
+            <input id="transcript-search" type="search" autocomplete="off" placeholder="Search transcript">
+          </label>
           <div id="transcript-list" class="transcript-list" role="log" aria-live="polite" aria-relevant="additions"></div>
-          <div class="export-row" aria-label="Download transcript">
-            <a id="export-srt" class="button button-small button-secondary is-disabled" href="#" aria-disabled="false">SRT</a>
-            <a id="export-txt" class="button button-small button-secondary is-disabled" href="#" aria-disabled="false">TXT</a>
-            <a id="export-json" class="button button-small button-secondary is-disabled" href="#" aria-disabled="false">JSON</a>
-          </div>
+          <button id="jump-latest" class="button button-small button-primary jump-latest" type="button" hidden>Latest ↓</button>
         </section>
 
-        <section class="panel ask-panel" aria-labelledby="ask-heading">
-          <div class="section-heading compact-heading">
-            <div class="step-number">05</div>
-            <div>
-              <h2 id="ask-heading">Ask the match</h2>
-              <p>RAG retrieves relevant context; the generated answer appears in Section 06.</p>
-            </div>
+        <!-- Ask -->
+        <section class="card ask-panel" aria-labelledby="ask-heading">
+          <div class="card-header">
+            <h2 id="ask-heading">Ask about the match</h2>
           </div>
-          <p id="simple-mode-note" class="notice notice-warn" hidden>No LLM provider is configured. You can still ask questions using local transcript and lineup matching.</p>
-          <p id="groq-llm-note" class="notice notice-success" role="status" aria-live="polite" hidden>
-            Groq LLM configured. When relevant context is found, it is used to generate an English answer in Section 06.
-          </p>
-          <div class="example-chips" aria-label="Example questions">
-            <button type="button" class="chip" data-question="Who scored first?">Who scored first?</button>
-            <button type="button" class="chip" data-question="What did the commentator say about the red card?">What did the commentator say about the red card?</button>
-            <button type="button" class="chip" data-question="Has there been a penalty?">Has there been a penalty?</button>
-          </div>
+          <p id="simple-mode-note" class="note" hidden>Answers come from the transcript (no AI model configured).</p>
+          <p id="groq-llm-note" class="note note-ok" role="status" aria-live="polite" hidden>Answers are written by Groq from the transcript.</p>
           <form id="ask-form" class="ask-form">
             <label class="field" for="question-input">
-              <span>Your question</span>
-              <input id="question-input" type="text" autocomplete="off" placeholder="Ask about an event or player">
+              <span class="visually-hidden">Your question</span>
+              <input id="question-input" type="text" autocomplete="off" placeholder="e.g. Who scored first?">
             </label>
             <button id="ask-button" class="button button-primary" type="submit">
               <span id="ask-label">Ask</span>
               <span id="ask-spinner" class="spinner" aria-label="Waiting" hidden></span>
             </button>
           </form>
-          <p id="ask-feedback" class="help-text form-feedback" role="status" aria-live="polite">Start a session or select one from History to ask questions.</p>
-        </section>
-
-        <section id="answer-panel" class="panel answer-panel" aria-labelledby="answer-heading">
-          <div class="section-heading compact-heading">
-            <div class="step-number">06</div>
-            <div>
-              <h2 id="answer-heading">Answer (English)</h2>
-              <p id="answer-caption">The answer is grounded in retrieved transcript lines and match facts.</p>
-            </div>
+          <div class="example-chips" aria-label="Example questions">
+            <button type="button" class="chip" data-question="Who scored first?">Who scored first?</button>
+            <button type="button" class="chip" data-question="What did the commentator say about the red card?">Red card?</button>
+            <button type="button" class="chip" data-question="Has there been a penalty?">Any penalty?</button>
           </div>
-          <p id="answer-placeholder" class="answer-placeholder">
-            Submit a question above to retrieve context and generate an answer here.
-          </p>
-          <div id="answer-box" class="answer-box" aria-live="polite" hidden></div>
+          <p id="ask-feedback" class="hint form-feedback" role="status" aria-live="polite"></p>
+
+          <div id="answer-panel" class="answer-panel" aria-labelledby="answer-heading">
+            <h3 id="answer-heading" class="visually-hidden">Answer (English)</h3>
+            <p id="answer-caption" class="visually-hidden">The answer is grounded in retrieved transcript lines and match facts.</p>
+            <p id="answer-placeholder" class="answer-placeholder" hidden></p>
+            <div id="answer-box" class="answer-box" aria-live="polite" hidden></div>
+          </div>
         </section>
 
-        <section class="panel history-panel" aria-labelledby="history-heading">
-          <div class="section-heading compact-heading">
-            <div class="step-number">07</div>
-            <div>
-              <h2 id="history-heading">History</h2>
-              <p>Choose a previous session to view its transcript and ask questions.</p>
-            </div>
+        <!-- History -->
+        <section class="card history-panel" aria-labelledby="history-heading">
+          <div class="card-header">
+            <h2 id="history-heading">History</h2>
           </div>
           <div id="history-list" class="history-list">
             <p class="empty-state">No saved sessions yet.</p>
@@ -327,14 +354,15 @@ Away: Real Madrid
     </div>
     <footer class="footer">Runs locally. Commentary stays on this device; only configured question-answer requests may use an LLM provider.</footer>
   </main>
+
   <dialog id="history-modal" class="history-modal" aria-labelledby="history-modal-title" aria-describedby="history-modal-meta">
     <div class="history-modal-header">
       <div>
-        <p class="eyebrow">Saved session transcript</p>
+        <p class="eyebrow">Saved session</p>
         <h2 id="history-modal-title">Match history</h2>
         <p id="history-modal-meta" class="history-modal-meta"></p>
       </div>
-      <button id="history-modal-close" class="button button-small button-secondary" type="button">Close</button>
+      <button id="history-modal-close" class="button button-ghost button-small" type="button">Close</button>
     </div>
     <div id="history-transcript-list" class="history-transcript-list" role="log" aria-live="polite" aria-relevant="additions"></div>
   </dialog>

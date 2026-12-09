@@ -24,10 +24,89 @@ const state = {
   isAsking: false,
   isSavingMatch: false,
   lastWarningMessage: "",
+  cudaAvailable: null,
+  pipWindow: null,
+  transcriptQuery: "",
 };
 
 const byId = (id) => document.getElementById(id);
 const serverError = byId("server-error");
+
+// Speed / quality presets. "gpu" matches the tested default profile in the
+// HTML, so a machine with CUDA keeps exactly the original behaviour.
+const PROFILES = {
+  gpu: {
+    model: "large-v3", asr: "cuda", mt: "cuda", compute: "float16",
+    hint: "Most accurate. Needs an NVIDIA GPU with CUDA.",
+  },
+  "cpu-balanced": {
+    model: "small", asr: "cpu", mt: "cpu", compute: "int8",
+    hint: "Good accuracy on a fast multi-core CPU. If the subtitle delay keeps growing, switch to Fastest.",
+  },
+  "cpu-fast": {
+    model: "base", asr: "cpu", mt: "cpu", compute: "int8",
+    hint: "Keeps up with live audio on most laptops; names and rare words are less accurate.",
+  },
+};
+
+const prefs = {
+  get(name, fallback = null) {
+    try {
+      const value = window.localStorage.getItem(`fbsubs.${name}`);
+      return value === null ? fallback : value;
+    } catch (_error) {
+      return fallback;
+    }
+  },
+  set(name, value) {
+    try {
+      window.localStorage.setItem(`fbsubs.${name}`, value);
+    } catch (_error) {
+      // Private browsing or storage disabled: preferences are just not kept.
+    }
+  },
+};
+
+function applyProfile(name, { remember = true } = {}) {
+  const select = byId("quality-profile");
+  const profile = PROFILES[name];
+  select.value = profile ? name : "custom";
+  if (profile) {
+    byId("model-size").value = profile.model;
+    byId("asr-device").value = profile.asr;
+    byId("mt-device").value = profile.mt;
+    byId("compute-type").value = profile.compute;
+  }
+  updateProfileHint();
+  if (remember) prefs.set("profile", select.value);
+}
+
+function matchingProfile() {
+  const current = {
+    model: byId("model-size").value,
+    asr: byId("asr-device").value,
+    mt: byId("mt-device").value,
+    compute: byId("compute-type").value,
+  };
+  return Object.keys(PROFILES).find((name) => {
+    const profile = PROFILES[name];
+    return profile.model === current.model && profile.asr === current.asr
+      && profile.mt === current.mt && profile.compute === current.compute;
+  }) || "custom";
+}
+
+function updateProfileHint() {
+  const name = byId("quality-profile").value;
+  const hint = byId("profile-hint");
+  let text = PROFILES[name] ? PROFILES[name].hint : "Using the values in Advanced options.";
+  if (state.cudaAvailable === false && (name === "gpu" || byId("asr-device").value === "cuda")) {
+    text = "No CUDA GPU was detected on this computer, so this setting will fail or fall back to CPU. Choose Balanced or Fastest.";
+    hint.classList.add("is-warning");
+  } else {
+    hint.classList.remove("is-warning");
+  }
+  hint.textContent = text;
+}
 
 function showError(message) {
   serverError.textContent = message;
@@ -105,8 +184,11 @@ async function loadTeamOptions() {
   }
 }
 
+const LOOPBACK_RE = /stereo mix|loopback|what u hear|wave out|cable output|voicemeeter|monitor of/i;
+
 async function loadDevices() {
   const select = byId("device-select");
+  const previous = select.value || prefs.get("device", "");
   state.deviceAvailable = false;
   select.replaceChildren(new Option("Checking input devices...", ""));
   updateStartAvailability();
@@ -120,14 +202,25 @@ async function loadDevices() {
       updateStartAvailability();
       return;
     }
-    data.devices.forEach((device) => {
-      const label =
-        `${device.name} (device ${device.index}, ${device.channels} ch, ${Math.round(device.default_rate)} Hz)`;
+    // Loopback inputs first: they are what you need for video playing on this PC.
+    const devices = [...data.devices].sort(
+      (left, right) => Number(LOOPBACK_RE.test(right.name)) - Number(LOOPBACK_RE.test(left.name)),
+    );
+    devices.forEach((device) => {
+      const loopback = LOOPBACK_RE.test(device.name);
+      const label = `${loopback ? "🔊 " : ""}${device.name} (device ${device.index}, ${Math.round(device.default_rate)} Hz)`
+        + (loopback ? " — PC audio" : "");
       select.add(new Option(label, device.index));
     });
+    const options = [...select.options];
+    if (previous && options.some((option) => option.value === String(previous))) {
+      select.value = String(previous);
+    }
     state.deviceAvailable = true;
-    byId("source-feedback").textContent =
-      "Input devices are ready. Select one, then start to begin listening.";
+    const chosen = select.options[select.selectedIndex];
+    byId("source-feedback").textContent = chosen && LOOPBACK_RE.test(chosen.text)
+      ? "PC audio selected: it hears whatever plays on this computer."
+      : "For video playing on this PC, pick Stereo Mix / loopback.";
     updateStartAvailability();
   } catch (error) {
     select.replaceChildren(new Option("Devices unavailable", ""));
@@ -153,6 +246,26 @@ async function loadConfig() {
         ? "RAG retrieves relevant transcript and match-fact context for the configured LLM."
         : "A local extractive answer uses any relevant transcript lines and match facts.";
     byId("demo-mode-note").hidden = !config.demo;
+
+    const pill = byId("hw-pill");
+    if (typeof config.cuda_available === "boolean") {
+      state.cudaAvailable = config.cuda_available;
+      pill.textContent = config.cuda_available ? "GPU (CUDA) available" : "CPU only";
+      pill.className = `pill ${config.cuda_available ? "pill-gpu" : "pill-cpu"}`;
+    } else {
+      pill.textContent = "Hardware unknown";
+    }
+    const saved = prefs.get("profile");
+    if (saved && (saved in PROFILES || saved === "custom")) {
+      if (saved !== "custom") applyProfile(saved, { remember: false });
+      else byId("quality-profile").value = "custom";
+    } else if (state.cudaAvailable === false) {
+      // No GPU: the GPU defaults would fail, so start with a CPU preset.
+      applyProfile("cpu-fast", { remember: false });
+    } else {
+      byId("quality-profile").value = matchingProfile();
+    }
+    updateProfileHint();
   } catch (error) {
     showError(`Could not load server settings: ${error.message}`);
   }
@@ -162,15 +275,32 @@ function currentSourceType() {
   return document.querySelector('input[name="source-type"]:checked').value;
 }
 
+function updateStage() {
+  const stage = byId("stage");
+  const live = currentSourceType() === "live";
+  const hasMedia = !live && Boolean(state.player);
+  stage.classList.toggle("has-media", hasMedia);
+  stage.classList.toggle("has-video", hasMedia && state.player.tagName === "VIDEO");
+  stage.classList.toggle(
+    "is-active",
+    ["loading", "running", "stopping"].includes(state.sessionStatus),
+  );
+  byId("stage-empty-hint").textContent = live
+    ? "Press Start, then play the video. Captions appear here and in Pop-out captions."
+    : "Choose a source below, then press Start.";
+}
+
 function refreshSourceFields() {
   const live = currentSourceType() === "live";
+  prefs.set("source", live ? "live" : "file");
   byId("file-source-fields").hidden = live;
   byId("live-source-fields").hidden = !live;
   byId("media-player").hidden = live;
   if (live && state.player) state.player.pause();
   byId("source-feedback").textContent = live
     ? "Checking for microphone and loopback inputs..."
-    : "Choose an audio or video file. Its player appears in Watch; upload starts with transcription.";
+    : "";
+  updateStage();
   updateStartAvailability();
   if (live) {
     return loadDevices();
@@ -186,22 +316,27 @@ function updateStartAvailability() {
     : Boolean(byId("media-file").files[0]);
   const sessionActive = ["loading", "running", "stopping"].includes(state.sessionStatus);
   byId("start-session").disabled = sessionActive;
-  byId("stop-session").disabled = state.sessionStatus === "stopping";
+  byId("stop-session").disabled = !sessionActive || state.sessionStatus === "stopping";
   byId("save-match").disabled =
     state.isSavingMatch || Boolean(state.preview && state.preview.matchId);
 
   const guidance = byId("start-guidance");
   if (sessionActive) {
-    guidance.textContent = `Session ${state.sessionStatus}. Use End session to stop it.`;
-  } else if (!hasMatch) {
-    guidance.textContent = "Preview and save a match in step 1 before starting.";
+    guidance.textContent = "";
   } else if (!hasSource && sourceType === "file") {
-    guidance.textContent = "Choose an audio or video file in step 2.";
+    guidance.textContent = "Choose an audio or video file below.";
   } else if (!hasSource) {
-    guidance.textContent = "Select an available input device in step 2.";
+    guidance.textContent = "Select an input device below.";
+  } else if (!hasMatch) {
+    guidance.textContent = sourceType === "live"
+      ? "Ready. Press Start, then play your video."
+      : "Ready. Press Start.";
   } else {
-    guidance.textContent = "Ready. Select Start subtitles to begin processing.";
+    guidance.textContent = sourceType === "live"
+      ? "Ready. Press Start, then play your video."
+      : "Ready. Press Start.";
   }
+  updateStage();
   updateAskAvailability();
 }
 
@@ -220,11 +355,54 @@ function updateAskAvailability() {
   }
 }
 
+function updateLineupSummary() {
+  const summary = byId("setup-summary");
+  const setup = state.preview && state.preview.setup;
+  if (setup && state.preview.matchId) {
+    const players = Array.isArray(setup.players) ? setup.players.length : 0;
+    summary.textContent =
+      `${setup.home_team || "Home"} vs ${setup.away_team || "Away"} · ${players} players · saved`;
+  } else if (setup) {
+    summary.textContent = "Previewed, not saved yet. It is saved automatically when you start.";
+  } else {
+    summary.textContent =
+      "Add the teams and players so names like “Vinícius” and “Modrić” are spelled correctly.";
+  }
+}
+
+function lineupHasInput() {
+  const tab = document.querySelector(".tab.is-active").dataset.tab;
+  if (tab === "upload") return Boolean(byId("lineup-file").files[0]);
+  const text = tab === "paste" ? byId("pasted-lineup").value : byId("typed-lineup").value;
+  return Boolean(text.trim());
+}
+
+// Starting never requires the lineup step: use the saved match, save what was
+// typed, or fall back to a player-free "quick match" from the team names.
+async function ensureMatchForStart() {
+  if (state.preview && state.preview.matchId) return state.preview.matchId;
+  if (state.preview || lineupHasInput()) {
+    if (!state.preview) await previewMatch();
+    if (state.preview && !state.preview.matchId) await saveMatch();
+    if (state.preview && state.preview.matchId) return state.preview.matchId;
+    throw new Error("The lineup in step 03 could not be saved. Fix it or clear it, then start again.");
+  }
+  const home = byId("home-team").value.trim() || "Home";
+  const away = byId("away-team").value.trim() || "Away";
+  const data = await requestJson("/api/match", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ setup: { home_team: home, away_team: away, players: [] } }),
+  });
+  return data.match_id;
+}
+
 function invalidateMatchPreview() {
   state.preview = null;
   byId("match-preview").hidden = true;
   byId("match-feedback").textContent =
-    "Lineup changed. Select Preview to validate it; Save match unlocks after a valid preview.";
+    "Lineup changed. Preview to check it, or just start: it is saved for you.";
+  updateLineupSummary();
   updateStartAvailability();
 }
 
@@ -323,6 +501,7 @@ async function restoreSavedMatch(matchId, force = false) {
     renderPreview({ setup: match.setup, warnings: [] });
     byId("match-feedback").textContent =
       `${match.name || "Saved match"} restored from history. Review it or edit the lineup.`;
+    updateLineupSummary();
     updateStartAvailability();
   } catch (error) {
     showError(`Could not restore the saved match: ${error.message}`);
@@ -369,7 +548,8 @@ async function previewMatch() {
     renderPreview(data);
     byId("save-match").disabled = false;
     byId("match-feedback").textContent =
-      "Preview ready. Review the teams and players, then select Save match.";
+      "Looks good? Save lineup, or just start.";
+    updateLineupSummary();
   } catch (error) {
     state.preview = null;
     byId("match-feedback").textContent = `Preview failed: ${error.message}`;
@@ -402,7 +582,8 @@ async function saveMatch() {
     state.preview.matchId = data.match_id;
     byId("match-preview").insertAdjacentText("beforeend", ` Saved (${data.match_id.slice(0, 8)}).`);
     byId("match-feedback").textContent =
-      `${data.setup.home_team || "Home"} vs ${data.setup.away_team || "Away"} saved. Choose a source in step 2.`;
+      `${data.setup.home_team || "Home"} vs ${data.setup.away_team || "Away"} saved.`;
+    updateLineupSummary();
     updateStartAvailability();
   } catch (error) {
     byId("match-feedback").textContent = `Save failed: ${error.message}`;
@@ -433,16 +614,23 @@ function appendTranscriptRow(row) {
   const line = document.createElement("div");
   line.className = "transcript-line";
   line.dataset.subtitleId = row.id || row.subtitle_id;
+  line.dataset.start = String(Number(row.start_s) || 0);
+  line.tabIndex = 0;
+  line.title = "Jump the recording to this moment";
   const time = document.createElement("span");
   time.className = "transcript-time";
   time.textContent = formatTime(row.start_s);
   const copy = document.createElement("span");
   copy.className = "transcript-copy";
   copy.textContent = row.english_text || row.english || "";
+  line.dataset.search = `${copy.textContent} ${row.original_text || row.original || ""}`.toLowerCase();
   line.append(time, copy);
+  applyTranscriptFilter(line);
   list.append(line);
   if (state.autoScroll && wasNearBottom) {
     list.scrollTop = list.scrollHeight;
+  } else if (!wasNearBottom) {
+    byId("jump-latest").hidden = false;
   }
   if (row.id) {
     state.lastSubtitleId = Math.max(state.lastSubtitleId, Number(row.id));
@@ -461,6 +649,47 @@ function appendTranscriptRow(row) {
     }
   }
   updateExportLinks();
+}
+
+function applyTranscriptFilter(line) {
+  const query = state.transcriptQuery;
+  const copy = line.querySelector(".transcript-copy");
+  const text = copy.textContent;
+  const matches = !query || line.dataset.search.includes(query);
+  line.classList.toggle("is-hidden-by-search", !matches);
+  copy.replaceChildren(document.createTextNode(text));
+  if (query && matches) {
+    const index = text.toLowerCase().indexOf(query);
+    if (index >= 0) {
+      const mark = document.createElement("mark");
+      mark.textContent = text.slice(index, index + query.length);
+      copy.replaceChildren(
+        document.createTextNode(text.slice(0, index)),
+        mark,
+        document.createTextNode(text.slice(index + query.length)),
+      );
+    }
+  }
+}
+
+function filterTranscript(query) {
+  state.transcriptQuery = query.trim().toLowerCase();
+  byId("transcript-list").querySelectorAll(".transcript-line").forEach(applyTranscriptFilter);
+}
+
+function seekToLine(line) {
+  if (!line || !state.player || currentSourceType() !== "file") return;
+  const start = Number(line.dataset.start);
+  if (!Number.isFinite(start)) return;
+  // During a session the server's timeline drives the captions; seeking the
+  // player would put them out of sync.
+  if (["loading", "running", "stopping"].includes(state.sessionStatus)) {
+    byId("watch-message").textContent =
+      "Jumping to a line is available after the session ends, so captions stay in sync.";
+    return;
+  }
+  state.player.currentTime = start;
+  byId("watch-message").textContent = `Jumped to ${formatTime(start)}.`;
 }
 
 async function loadTranscript(sessionId, replace = true) {
@@ -653,6 +882,7 @@ function installMediaPlayer(file) {
   });
   root.replaceChildren(player);
   state.player = player;
+  updateStage();
 }
 
 function clearMediaPlayer() {
@@ -662,6 +892,7 @@ function clearMediaPlayer() {
   }
   state.player = null;
   byId("media-player").replaceChildren();
+  updateStage();
 }
 
 function selectedOptions() {
@@ -687,19 +918,14 @@ function startRecordedPlayback() {
 }
 
 async function startSession() {
-  if (!state.preview || !state.preview.matchId) {
-    byId("watch-message").textContent = "Preview and save a match in step 1 before starting.";
-    byId("start-guidance").textContent = "Preview and save a match in step 1 before starting.";
-    return;
-  }
   if (currentSourceType() === "file" && !byId("media-file").files[0]) {
     byId("source-feedback").textContent = "Choose an audio or video file before starting.";
-    byId("watch-message").textContent = "Choose a recorded file in step 2 before starting.";
+    byId("watch-message").textContent = "Choose a recorded file before starting.";
     return;
   }
   if (currentSourceType() === "live" && !state.deviceAvailable) {
     byId("source-feedback").textContent = "No input device is available. Connect or enable one, then retry.";
-    byId("watch-message").textContent = "Select an available live input in step 2 before starting.";
+    byId("watch-message").textContent = "Select a live input before starting.";
     return;
   }
   if (["loading", "running", "stopping"].includes(state.sessionStatus)) {
@@ -711,6 +937,7 @@ async function startSession() {
   showError("");
   byId("watch-message").textContent = "";
   try {
+    const matchId = await ensureMatchForStart();
     state.pendingPlayback = currentSourceType() === "file"
       && Boolean(byId("media-file").files[0]);
     if (state.pendingPlayback) {
@@ -744,7 +971,7 @@ async function startSession() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        match_id: state.preview.matchId,
+        match_id: matchId,
         lang: byId("language-select").value,
         source,
         options: selectedOptions(),
@@ -777,7 +1004,7 @@ async function startSession() {
 
 async function stopSession() {
   if (!["loading", "running", "stopping"].includes(state.sessionStatus)) {
-    byId("watch-message").textContent = "No session is running. Start subtitles to begin one.";
+    byId("watch-message").textContent = "No session is running. Press Start to begin one.";
     return;
   }
   if (state.sessionStatus === "stopping") {
@@ -801,6 +1028,131 @@ async function stopSession() {
   await refreshHistory();
 }
 
+// ---- Pop-out captions -------------------------------------------------
+// Chrome/Edge support Document Picture-in-Picture: an always-on-top window
+// that floats over YouTube or any other app. Other browsers get a popup.
+
+const POPOUT_CSS = `
+  html, body { margin: 0; height: 100%; background: #05090c; color: #fff;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; padding: 8px 14px;
+    box-sizing: border-box; overflow: hidden; }
+  #lines { text-align: center; font-weight: 750; line-height: 1.25;
+    font-size: clamp(18px, 6.2vw, 44px); text-shadow: 0 2px 3px #000; transition: opacity 200ms; }
+  #lines.is-hidden { opacity: 0; }
+  #idle { color: #a4b2bc; font-size: 14px; }
+`;
+
+function popoutDocument() {
+  const win = state.pipWindow;
+  return win && !win.closed ? win.document : null;
+}
+
+function mirrorCueToPopout(lines) {
+  const doc = popoutDocument();
+  if (!doc) return;
+  const target = doc.getElementById("lines");
+  if (!target) return;
+  if (!lines) {
+    target.classList.add("is-hidden");
+    return;
+  }
+  doc.getElementById("idle")?.remove();
+  target.replaceChildren();
+  (Array.isArray(lines) ? lines : []).slice(0, 2).forEach((text) => {
+    const line = doc.createElement("div");
+    line.textContent = text;
+    target.append(line);
+  });
+  target.classList.remove("is-hidden");
+}
+
+function preparePopout(win) {
+  const doc = win.document;
+  doc.title = "Football Subtitles — captions";
+  const style = doc.createElement("style");
+  style.textContent = POPOUT_CSS;
+  doc.head.append(style);
+  doc.body.replaceChildren();
+  const lines = doc.createElement("div");
+  lines.id = "lines";
+  const idle = doc.createElement("div");
+  idle.id = "idle";
+  idle.textContent = "Captions will appear here. Keep this window over your video.";
+  lines.append(idle);
+  doc.body.append(lines);
+  state.pipWindow = win;
+  byId("popout-captions").textContent = "Close pop-out";
+  const onClose = () => {
+    if (state.pipWindow === win) state.pipWindow = null;
+    byId("popout-captions").textContent = "Pop-out captions";
+  };
+  win.addEventListener("pagehide", onClose);
+  win.addEventListener("unload", onClose);
+  const current = [...byId("subtitle-lines").children].map((node) => node.textContent);
+  if (current.length && !byId("subtitle-box").classList.contains("is-hidden")) {
+    mirrorCueToPopout(current);
+  }
+}
+
+async function togglePopout() {
+  if (popoutDocument()) {
+    state.pipWindow.close();
+    state.pipWindow = null;
+    byId("popout-captions").textContent = "Pop-out captions";
+    return;
+  }
+  try {
+    if ("documentPictureInPicture" in window) {
+      const win = await window.documentPictureInPicture.requestWindow({ width: 760, height: 170 });
+      preparePopout(win);
+      byId("watch-message").textContent =
+        "Caption window opened. It stays on top: drag it over your video.";
+      return;
+    }
+  } catch (error) {
+    console.warn("Document Picture-in-Picture failed, using a popup", error);
+  }
+  const win = window.open("", "fbsubs-captions", "width=760,height=190");
+  if (!win) {
+    byId("watch-message").textContent =
+      "The browser blocked the caption window. Allow pop-ups for this page and try again.";
+    return;
+  }
+  preparePopout(win);
+  byId("watch-message").textContent =
+    "Caption window opened. (Chrome or Edge can keep it always on top.)";
+}
+
+async function toggleFullscreen() {
+  const stage = byId("stage");
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await stage.requestFullscreen();
+  } catch (error) {
+    byId("watch-message").textContent = `Fullscreen is unavailable: ${error.message}`;
+  }
+}
+
+function setCaptionSize(size) {
+  document.body.dataset.captionSize = size;
+  byId("caption-size").value = size;
+  prefs.set("captionSize", size);
+}
+
+function delayLevel(ms) {
+  if (ms < 3000) return "good";
+  if (ms < 6000) return "warn";
+  return "bad";
+}
+
+function setConnection(connected) {
+  const pill = byId("conn-pill");
+  pill.classList.toggle("pill-ok", connected);
+  pill.classList.toggle("pill-bad", !connected);
+  byId("conn-label").textContent = connected ? "Connected" : "Reconnecting…";
+}
+
 function renderCue(lines, cueId, streamStart) {
   state.cueId = cueId;
   state.currentCueStart = Number(streamStart);
@@ -812,6 +1164,7 @@ function renderCue(lines, cueId, streamStart) {
     target.append(line);
   });
   byId("subtitle-box").classList.remove("is-hidden");
+  mirrorCueToPopout(lines);
   const original = state.originalByStart
     .filter((row) => row.start <= state.currentCueStart + 0.5)
     .sort((left, right) => right.start - left.start)[0];
@@ -821,6 +1174,7 @@ function renderCue(lines, cueId, streamStart) {
 function hideCue(cueId) {
   if (cueId !== state.cueId) return;
   byId("subtitle-box").classList.add("is-hidden");
+  mirrorCueToPopout(null);
   window.setTimeout(() => {
     if (state.cueId === cueId && byId("subtitle-box").classList.contains("is-hidden")) {
       byId("subtitle-lines").replaceChildren();
@@ -866,6 +1220,7 @@ function handleSocketEvent(event) {
     }
     const running = ["loading", "running", "stopping"].includes(event.status);
     byId("stop-session").disabled = !running;
+    updateStartAvailability();
     if (event.status === "finished" || event.status === "stopped" || event.status === "error") {
       updateStartAvailability();
       refreshHistory();
@@ -882,7 +1237,15 @@ function handleSocketEvent(event) {
     byId("elapsed-time").textContent = formatTime(state.elapsedSeconds);
     byId("chunk-count").textContent =
       `${Number(event.chunks) || 0} / ${Number(event.skipped) || 0}`;
-    byId("last-delay").textContent = `${Math.round(Number(event.last_delay_ms) || 0)} ms`;
+    const delayMs = Number(event.last_delay_ms) || 0;
+    const delayLabel = byId("last-delay");
+    delayLabel.textContent = delayMs >= 1000
+      ? `${(delayMs / 1000).toFixed(1)} s`
+      : `${Math.round(delayMs)} ms`;
+    delayLabel.dataset.level = delayLevel(delayMs);
+    delayLabel.title = delayLevel(delayMs) === "bad"
+      ? "Processing is slower than real time. Choose a faster Speed / quality setting."
+      : "Time from hearing the audio to showing the subtitle.";
     byId("backlog-count").textContent = String(Number(event.backlog_cues) || 0);
   } else if (event.type === "warning") {
     state.lastWarningMessage = event.message;
@@ -901,6 +1264,7 @@ function connectWebSocket() {
   socket.addEventListener("open", () => {
     state.reconnectDelay = 500;
     byId("reconnect-note").hidden = true;
+    setConnection(true);
     syncCurrentSession();
   });
   socket.addEventListener("message", (message) => {
@@ -913,6 +1277,7 @@ function connectWebSocket() {
   socket.addEventListener("close", () => {
     if (!state.shouldReconnect) return;
     byId("reconnect-note").hidden = false;
+    setConnection(false);
     window.clearTimeout(state.reconnectTimer);
     state.reconnectTimer = window.setTimeout(connectWebSocket, state.reconnectDelay);
     state.reconnectDelay = Math.min(state.reconnectDelay * 2, 10000);
@@ -1036,7 +1401,54 @@ function bindEvents() {
   document.querySelectorAll('input[name="source-type"]').forEach((radio) => {
     radio.addEventListener("change", refreshSourceFields);
   });
-  byId("device-select").addEventListener("change", updateStartAvailability);
+  byId("device-select").addEventListener("change", () => {
+    prefs.set("device", byId("device-select").value);
+    updateStartAvailability();
+  });
+  byId("refresh-devices").addEventListener("click", loadDevices);
+  byId("quality-profile").addEventListener("change", (event) => {
+    const value = event.target.value;
+    if (value === "custom") {
+      byId("quality-profile").closest(".panel").querySelector(".advanced-options").open = true;
+      prefs.set("profile", "custom");
+      updateProfileHint();
+    } else {
+      applyProfile(value);
+    }
+  });
+  ["model-size", "asr-device", "mt-device", "compute-type"].forEach((id) => {
+    byId(id).addEventListener("change", () => {
+      const name = matchingProfile();
+      byId("quality-profile").value = name;
+      prefs.set("profile", name);
+      updateProfileHint();
+    });
+  });
+  byId("language-select").addEventListener("change", (event) => {
+    prefs.set("language", event.target.value);
+  });
+  byId("popout-captions").addEventListener("click", togglePopout);
+  byId("fullscreen-stage").addEventListener("click", toggleFullscreen);
+  byId("caption-size").addEventListener("change", (event) => setCaptionSize(event.target.value));
+  byId("transcript-search").addEventListener("input", (event) => filterTranscript(event.target.value));
+  byId("transcript-list").addEventListener("click", (event) => {
+    seekToLine(event.target.closest(".transcript-line"));
+  });
+  byId("transcript-list").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      const line = event.target.closest(".transcript-line");
+      if (line) {
+        event.preventDefault();
+        seekToLine(line);
+      }
+    }
+  });
+  byId("jump-latest").addEventListener("click", () => {
+    const list = byId("transcript-list");
+    list.scrollTop = list.scrollHeight;
+    state.autoScroll = true;
+    byId("jump-latest").hidden = true;
+  });
   byId("media-file").addEventListener("change", () => {
     state.uploadId = null;
     state.uploadedFile = null;
@@ -1045,10 +1457,10 @@ function bindEvents() {
       installMediaPlayer(file);
       byId("media-file-name").textContent = `${file.name} - preview ready; upload begins when you start.`;
       byId("source-feedback").textContent =
-        "Preview ready. Use the player controls in Watch to play it. Save a match, then select Start subtitles to transcribe.";
+        "Ready. Press Start to subtitle it.";
     } else {
       clearMediaPlayer();
-      byId("media-file-name").textContent = "Choose a file to show its player here.";
+      byId("media-file-name").textContent = "Plays above; uploads to this local server when you start.";
       byId("source-feedback").textContent = "Choose an audio or video file to continue.";
     }
     updateStartAvailability();
@@ -1082,16 +1494,31 @@ function bindEvents() {
   byId("transcript-list").addEventListener("scroll", (event) => {
     const list = event.currentTarget;
     state.autoScroll = list.scrollHeight - list.scrollTop - list.clientHeight < 48;
+    if (state.autoScroll) byId("jump-latest").hidden = true;
   });
   window.addEventListener("beforeunload", () => {
     state.shouldReconnect = false;
     if (state.websocket) state.websocket.close();
     if (state.mediaObjectUrl) URL.revokeObjectURL(state.mediaObjectUrl);
+    if (popoutDocument()) state.pipWindow.close();
   });
+}
+
+function restorePreferences() {
+  setCaptionSize(prefs.get("captionSize", "m"));
+  const language = prefs.get("language");
+  const languageSelect = byId("language-select");
+  if (language && [...languageSelect.options].some((option) => option.value === language)) {
+    languageSelect.value = language;
+  }
+  if (prefs.get("source") === "live") {
+    document.querySelector('input[name="source-type"][value="live"]').checked = true;
+  }
 }
 
 async function initialize() {
   bindEvents();
+  restorePreferences();
   activateTab("type");
   clearTranscript();
   refreshSourceFields();

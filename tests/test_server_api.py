@@ -201,7 +201,8 @@ def test_static_frontend_and_builtin_team_options(tmp_path):
         assert 'id="groq-llm-note"' in page.text
         assert 'id="answer-panel"' in page.text
         assert 'id="answer-box"' in page.text
-        assert 'class="step-number">07</div>' in page.text
+        assert 'id="history-list"' in page.text
+        assert 'id="popout-captions"' in page.text
         assert 'id="demo-mode-note"' in page.text
         assert page.headers["cache-control"] == "no-store"
         assert javascript.status_code == 200
